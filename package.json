@@ -1,0 +1,27 @@
+{
+  "name": "al-saef-restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Al-Saef Hotel Restaurant Management System - CS 341 Database Systems project",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "dev:safe": "node scripts/next-wasm.mjs dev",
+    "build:safe": "node scripts/next-wasm.mjs build",
+    "start:safe": "node scripts/next-wasm.mjs start"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "16.5.1"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}
