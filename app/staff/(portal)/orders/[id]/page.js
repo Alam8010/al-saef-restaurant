@@ -130,7 +130,7 @@ export default async function OrderDetail({ params }) {
           <div className="card">
             <h3>Status</h3>
             <div className="row">
-              {next && (
+              {next && can(user, 'cooking') && (
                 <form className="inline" action={changeStatus.bind(null, id, next)}>
                   <button className="btn primary">Mark {label(next).toLowerCase()}</button>
                 </form>
@@ -151,6 +151,7 @@ export default async function OrderDetail({ params }) {
                 </form>
               )}
             </div>
+            {next && !can(user, 'cooking') && <p className="muted mt mb0"><small>The kitchen marks this order {label(next).toLowerCase()}.</small></p>}
             {order.status === 'ready' && order.balance > 0 && <p className="muted mt mb0"><small>Ready orders close automatically once fully paid.</small></p>}
           </div>
 

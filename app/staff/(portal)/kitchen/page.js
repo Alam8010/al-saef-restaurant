@@ -31,7 +31,7 @@ export default async function Kitchen() {
                     <small>{o.minutes_waiting} min · {label(o.order_type)}{o.seating_area && ` · ${label(o.seating_area)}`}</small></div>
                   {o.notes && <div className="note">{o.notes}</div>}
                   <pre>{o.items}</pre>
-                  {btn ? (
+                  {btn && can(user, 'cooking') ? (
                     <form action={advanceKitchen.bind(null, o.order_id, st)}>
                       <button className={`btn ${st === 'placed' ? 'primary' : 'success'} block`}>{btn}</button>
                     </form>

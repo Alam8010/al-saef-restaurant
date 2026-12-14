@@ -64,6 +64,7 @@ export async function updateDetails(orderId, orderType, formData) {
 export async function changeStatus(orderId, newStatus) {
   const user = await requireAction('orders');
   if (newStatus === 'cancelled' && !can(user, 'payments')) back(orderPage(orderId), 'Only the counter can cancel orders.', 'err');
+  if (['preparing', 'ready'].includes(newStatus) && !can(user, 'cooking')) back(orderPage(orderId), 'Only the kitchen can mark orders preparing or ready.', 'err');
   // UPDATE: status change through the procedure (trigger validates the transition)
   const { err } = await attempt(() => execute('CALL sp_update_order_status($1, $2)', [orderId, newStatus]));
   back(orderPage(orderId), err || `Order marked ${newStatus}.`, err ? 'err' : 'ok');
@@ -95,7 +96,7 @@ export async function deleteOrder(orderId) {
 }
 
 export async function advanceKitchen(orderId, current) {
-  await requireAction('kitchen');
+  await requireAction('cooking');
   const next = { placed: 'preparing', preparing: 'ready' }[current];
   if (!next) back('/staff/kitchen', 'Nothing to do for this order.', 'err');
   // UPDATE: placed -> preparing -> ready
