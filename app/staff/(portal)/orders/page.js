@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RowLink from '@/components/RowLink';
 import { query } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { can } from '@/lib/access';
@@ -59,7 +60,7 @@ export default async function OrdersPage({ searchParams }) {
           <thead><tr><th>#</th><th>Time</th><th>Type</th><th>Customer</th><th>Taken by</th><th>Status</th><th>Payment</th><th className="num">Items</th><th className="num">Bill</th><th className="num">Balance</th></tr></thead>
           <tbody>
             {orders.map((o) => (
-              <tr key={o.order_id}>
+              <RowLink key={o.order_id} href={`/staff/orders/${o.order_id}`}>
                 <td><Link href={`/staff/orders/${o.order_id}`}><b>#{o.order_id}</b></Link></td>
                 <td className="nowrap">{dt(o.order_time, 'short')}</td>
                 <td><OrderType o={o} /></td>
@@ -70,7 +71,7 @@ export default async function OrdersPage({ searchParams }) {
                 <td className="num">{o.item_count}</td>
                 <td className="num">{rs(o.total)}</td>
                 <td className="num">{o.status !== 'cancelled' ? rs(o.balance) : '—'}</td>
-              </tr>
+              </RowLink>
             ))}
             {!orders.length && <tr><td colSpan={10} className="empty">No orders match these filters.</td></tr>}
           </tbody>

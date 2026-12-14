@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RowLink from '@/components/RowLink';
 import { notFound } from 'next/navigation';
 import { query, queryOne } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
@@ -40,8 +41,8 @@ export default async function CustomerDetail({ params }) {
             <thead><tr><th>#</th><th>Date</th><th>Type</th><th>Status</th><th className="num">Bill</th></tr></thead>
             <tbody>
               {orders.map((o) => (
-                <tr key={o.order_id}><td><Link href={`/staff/orders/${o.order_id}`}>#{o.order_id}</Link></td>
-                  <td>{dt(o.order_time, 'date')}</td><td><OrderType o={o} /></td><td><Status s={o.status} /></td><td className="num">{rs(o.total)}</td></tr>
+                <RowLink key={o.order_id} href={`/staff/orders/${o.order_id}`}><td><Link href={`/staff/orders/${o.order_id}`}>#{o.order_id}</Link></td>
+                  <td>{dt(o.order_time, 'date')}</td><td><OrderType o={o} /></td><td><Status s={o.status} /></td><td className="num">{rs(o.total)}</td></RowLink>
               ))}
               {!orders.length && <tr><td colSpan={5} className="empty">No orders yet.</td></tr>}
             </tbody>

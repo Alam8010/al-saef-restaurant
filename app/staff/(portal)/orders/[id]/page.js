@@ -20,17 +20,20 @@ const NEXT = { placed: 'preparing', preparing: 'ready' };
 export default async function OrderDetail({ params }) {
   const user = await requireUser('orders');
   const id = toId((await params).id);
-  // READ: order header with bill / paid / balance
-  const order = await queryOne('SELECT * FROM v_order_summary WHERE order_id = $1', [id]);
+  // The four reads are independent, so they run at the same time.
+  const [order, lines, payments, menu] = await Promise.all([
+    // READ: order header with bill / paid / balance
+    queryOne('SELECT * FROM v_order_summary WHERE order_id = $1', [id]),
+    // READ: order lines
+    query('SELECT * FROM v_order_lines WHERE order_id = $1 ORDER BY category, item_name', [id]),
+    // READ: payments received for this order
+    query('SELECT * FROM payment WHERE order_id = $1 ORDER BY paid_at', [id]),
+    // READ: dishes that can be added
+    query(`
+      SELECT menu_item_id, name, current_price FROM menu_item WHERE availability
+      ORDER BY array_position($1::varchar[], category::varchar), name`, [CATEGORIES]),
+  ]);
   if (!order) notFound();
-  // READ: order lines
-  const lines = await query('SELECT * FROM v_order_lines WHERE order_id = $1 ORDER BY category, item_name', [id]);
-  // READ: payments received for this order
-  const payments = await query('SELECT * FROM payment WHERE order_id = $1 ORDER BY paid_at', [id]);
-  // READ: dishes that can be added
-  const menu = await query(`
-    SELECT menu_item_id, name, current_price FROM menu_item WHERE availability
-    ORDER BY array_position($1::varchar[], category::varchar), name`, [CATEGORIES]);
 
   const editable = ['placed', 'preparing'].includes(order.status);
   const next = NEXT[order.status];

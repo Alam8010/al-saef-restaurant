@@ -308,3 +308,11 @@ details.add[open] > summary { margin-bottom: .8rem; }
 .signout { margin-top: .5rem; width: 100%; justify-content: center; background: transparent; color: #f1dcb3; border-color: rgba(241,220,179,.35); }
 .signout:hover { background: rgba(255,255,255,.08); color: #fff; }
 .tile-btn-reset { all: unset; }
+
+/* whole table row opens its detail page */
+tr.rowlink { cursor: pointer; }
+
+/* shown while a staff page is loading */
+.loading-page { display: flex; align-items: center; gap: .7rem; padding: 3rem 1rem; color: #7a6a5a; font-size: 1.05rem; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #e6d8c3; border-top-color: #9b2c1f; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

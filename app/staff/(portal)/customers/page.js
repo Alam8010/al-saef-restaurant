@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RowLink from '@/components/RowLink';
 import { query } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { dt, rs } from '@/lib/format';
@@ -33,11 +34,11 @@ export default async function Customers({ searchParams }) {
               <thead><tr><th>Name</th><th>Phone</th><th className="num">Orders</th><th className="num">Spent</th><th>Last visit</th></tr></thead>
               <tbody>
                 {customers.map((c) => (
-                  <tr key={c.customer_id}>
+                  <RowLink key={c.customer_id} href={`/staff/customers/${c.customer_id}`}>
                     <td><Link href={`/staff/customers/${c.customer_id}`}><b>{c.name}</b></Link></td>
                     <td>{c.phone || '—'}</td><td className="num">{c.orders}</td><td className="num">{rs(c.spent)}</td>
                     <td><small>{dt(c.last_order, 'date')}</small></td>
-                  </tr>
+                  </RowLink>
                 ))}
                 {!customers.length && <tr><td colSpan={5} className="empty">No customers found.</td></tr>}
               </tbody>
